@@ -1,0 +1,974 @@
+desc:🟧🎧BMW💀DSP🎧🟧 30June
+//tags:BMW_E60_Production BW4_Fixed HilbertComp NoLowDelay FullChannelIsolation PEQ_Exposed RBJ_DF2T
+//=============================================================================
+// MEASUREMENTS / ROUTING
+//=============================================================================
+//sp0:0<0,1,1{▱▱▱▱▱▱▱▱▱▱▱▱▱▱▰▰▰▰▰▰▰🟦▫🟦▫🟥🟥,}>🟥 ▫   TOGGLES
+xo_hpf_pass:0<0,1,1{┗━━   FILTER   🟩⟦◉⟧🟩,┗━━   PASSTHROUGH   🟥⟦○⟧🟥}>🟨 ▫  HPF MODE
+xo_lpf_pass:0<0,1,1{┗━━   FILTER   🟩⟦◉⟧🟩,┗━━   PASSTHROUGH   🟥⟦○⟧🟥}>🟦 ▫  LPF MODE
+//sp1:0<0,1,1{ ▱▰,}>
+ch_mute:0<0,2,1{┗━━   BOTH   🟩⟦◉⟧🟩,┗━━   MUTE L   🟥⟦○⟧🟥,┗━━   MUTE R   🟥⟦○⟧🟥}>🔁 ▫  CHANNEL ISOLATION
+//sp2:0<0,1,1{ ,}>
+//sp3:0<0,1,1{ ,}>
+//=============================================================================
+// HEADROOM
+//=============================================================================
+//sp4:0<0,1,1{▱▱▱▱▱▱▱▱▱▱▱▱▱▱▰▰▰▰▰▰▰🟦▫🟦▫🟥🟥,}>🟪 ▫  GAINS
+headroom_db:-2<-12,0,1>🟪━━ ▫  HEADROOM （dB）
+//sp5:0<0,1,1{ ▱▰,}>
+
+//=============================================================================
+// POST GAIN
+//=============================================================================
+post_gain_L:-3<-6,6,1>🟩┏━━ ▫ POST GAIN LEFT （dB）
+post_gain_R:0<-6,6,1>🟩┗━━ ▫ POST GAIN RIGHT （dB）
+//sp6:0<0,1,1{ ,}>
+
+//=============================================================================
+// LOW BAND
+//=============================================================================
+//sp7:0<0,1,1{▱▱▱▱▱▱▱▱▱▱▰▰▰🟦▫🟦▫🟥🟥,}>🟦 ▫ LOW BAND
+low_mute:0<0,1,1{┗━━   PLAY   🟩⟦◉⟧🟩,┗━━   MUTE   🟥⟦○⟧🟥}>🟦 ▫ MUTE
+lpf_freq:170<40,200,1>🟦━━ ▫ LOW LPF FREQ （Hz）
+//sp8:0<0,1,1{ ▱▰,}>
+//sp9:0<0,1,1{ ,}>🟦 ▫ LOW GAIN
+low_gain_L:0<-12,8,1>🟦┏━━ ▫ LEFT （dB）
+low_gain_R:0<-12,8,1>🟦┗━━ ▫ RIGHT （dB）
+//sp10:0<0,1,1{ ▱▰,}>
+low_pol:0<0,1,1{┗━━   NORMAL   🟩⟦◉⟧🟩,┗━━   INVERTED   🟥⟦○⟧🟥}>🟥━━ ▫ LOW POLARITY
+//sp11:0<0,1,1{ ,}>
+//sp12:0<0,1,1{ ,}>
+
+//=============================================================================
+// MID BAND
+//=============================================================================
+//sp13:0<0,1,1{▱▱▱▱▱▱▱▱▱▱▰▰▰🟦▫🟦▫🟥🟥,}>🟨 ▫ MID BAND
+mid_mute:0<0,1,1{┗━━   PLAY   🟩⟦◉⟧🟩,┗━━   MUTE   🟥⟦○⟧🟥}>🟨 ▫ MUTE
+hpf_freq:150<40,200,1>🟨━━ ▫ MID HPF FREQ （Hz）
+//sp14:0<0,1,1{ ▱▰,}>
+//sp15:0<0,1,1{ ,}>🟨 ▫ MID GAIN
+mid_gain_L:-2<-12,6,1>🟨┏━━ ▫ LEFT （dB）
+mid_gain_R:-2<-12,6,1>🟨┗━━ ▫ RIGHT （dB）
+//sp16:0<0,1,1{ ▱▰,}>
+mid_pol:0<0,1,1{┗━━   NORMAL   🟩⟦◉⟧🟩,┗━━   INVERTED   🟥⟦○⟧🟥}>🟥━━ ▫ MID POLARITY
+//sp17:0<0,1,1{ ▱▰,}>
+//sp18:0<0,1,1{ ,}>🟥 ▫ MID DELAY
+mid_Delay_L:0.25<0,2.8,0.01>🟥┏━━ ▫ LEFT （ms）
+mid_Delay_R:0.25<0,2.8,0.01>🟥┗━━ ▫ RIGHT （ms）
+//sp19:0<0,1,1{ ,}>
+
+//sp20:0<0,1,1{▱▱▱▱▱▱▱▱▱▱▰▰▰🟦▫🟦▫🟥🟥,}>🟨 ▫ MID PEQ — BAND 1
+mp1_L_on:0<0,1,1{┗━━   OFF   🟥⟦○⟧🟥,┗━━   ON   🟩⟦◉⟧🟩}>🟨━━ ▫ BAND 1 LEFT
+mp1_L_freq:185<20,20000,1>🟨┏━━ ▫ FREQ （Hz）
+mp1_L_gain:-2<-12,12,1>🟨┣━━ ▫ GAIN （dB）
+mp1_L_q:8.0<0.4,20,0.1>🟨┗━━ ▫ Q
+//sp21:0<0,1,1{ ▱▰,}>
+
+mp1_R_on:0<0,1,1{┗━━   OFF   🟥⟦○⟧🟥,┗━━   ON   🟩⟦◉⟧🟩}>🟨━━ ▫ BAND 1 RIGHT
+mp1_R_freq:185<20,20000,1>🟨┏━━ ▫ FREQ （Hz）
+mp1_R_gain:2<-12,12,1>🟨┣━━ ▫ GAIN （dB）
+mp1_R_q:8.0<0.4,20,0.1>🟨┗━━ ▫ Q
+//sp22:0<0,1,1{ ,}>
+
+//sp23:0<0,1,1{▱▱▱▱▱▱▱▱▱▱▰▰▰🟦▫🟦▫🟥🟥,}>🟨 ▫ MID PEQ — BAND 2
+mp2_L_on:1<0,1,1{┗━━   OFF   🟥⟦○⟧🟥,┗━━   ON   🟩⟦◉⟧🟩}>🟨━━ ▫ BAND 2 LEFT
+mp2_L_freq:4200<20,20000,1>🟨┏━━ ▫ FREQ （Hz）
+mp2_L_gain:-1<-12,12,1>🟨┣━━ ▫ GAIN （dB）
+mp2_L_q:2.0<0.4,20,0.1>🟨┗━━ ▫ Q
+//sp24:0<0,1,1{ ▱▰,}>
+
+mp2_R_on:1<0,1,1{┗━━   OFF   🟥⟦○⟧🟥,┗━━   ON   🟩⟦◉⟧🟩}>🟨━━ ▫ BAND 2 RIGHT
+mp2_R_freq:4200<20,20000,1>🟨┏━━ ▫ FREQ （Hz）
+mp2_R_gain:-1<-12,12,1>🟨┣━━ ▫ GAIN （dB）
+mp2_R_q:2.0<0.4,20,0.1>🟨┗━━ ▫ Q
+//sp25:0<0,1,1{ ,}>
+
+//sp26:0<0,1,1{▱▱▱▱▱▱▱▱▱▱▰▰▰🟦▫🟦▫🟥🟥,}>🟨 ▫ MID PEQ — BAND 3
+mp3_L_on:1<0,1,1{┗━━   OFF   🟥⟦○⟧🟥,┗━━   ON   🟩⟦◉⟧🟩}>🟨━━ ▫ BAND 3 LEFT
+mp3_L_freq:5600<20,20000,1>🟨┏━━ ▫ FREQ （Hz）
+mp3_L_gain:-2<-12,12,1>🟨┣━━ ▫ GAIN （dB）
+mp3_L_q:2.0<0.4,20,0.1>🟨┗━━ ▫ Q
+//sp27:0<0,1,1{ ▱▰,}>
+
+mp3_R_on:1<0,1,1{┗━━   OFF   🟥⟦○⟧🟥,┗━━   ON   🟩⟦◉⟧🟩}>🟨━━ ▫ BAND 3 RIGHT
+mp3_R_freq:5600<20,20000,1>🟨┏━━ ▫ FREQ （Hz）
+mp3_R_gain:-2<-12,12,1>🟨┣━━ ▫ GAIN （dB）
+mp3_R_q:2.0<0.4,20,0.1>🟨┗━━ ▫ Q
+//sp28:0<0,1,1{ ,}>
+//sp29:0<0,1,1{ ,}>
+
+//=============================================================================
+// SUBSONIC PROTECTION
+//=============================================================================
+//sp30:0<0,1,1{▱▱▱▱▱▱▱▱▱▱▱▱▱▱▰▰▰▰▰▰▰🟦▫🟦▫🟥🟥,}>🟫 ▫ SUBSONIC HPF
+subsonic_on:1<0,1,1{┗━━   BYPASS   🟥⟦○⟧🟥,┗━━   FILTER   🟩⟦◉⟧🟩}>🟫━━ ▫ SUB PROTECT MODE
+subsonic_freq:30<20,60,1>🟫━━ ▫ SUB PROTECT FREQ （Hz）
+//sp31:0<0,1,1{ ,}>
+//=============================================================================
+// LOW-BAND COMPRESSOR
+//=============================================================================
+//sp32:0<0,1,1{▱▱▱▱▱▱▱▱▱▱▰▰▰🟦▫🟦▫🟥🟥,}>🟥 ▫ LOW BAND COMPRESSOR
+low_comp_on:1<0,1,1{┗━━   BYPASS   🟥⟦○⟧🟥,┗━━   ACTIVE   🟩⟦◉⟧🟩}>🟥━━ ▫ MODE
+//sp33:0<0,1,1{▱▰,}>
+low_comp_thresh:-16<-40,0,1>🟥┏━━ ▫ THRESHOLD （dB）
+low_comp_ratio:2.5<1,10,0.1>🟥┣━━ ▫ RATIO
+low_comp_knee:8<0,12,1>🟥┣━━ ▫ SOFT KNEE （dB）
+low_comp_attack:35<1,100,1>🟥┣━━ ▫ ATTACK （ms）
+low_comp_release:300<20,500,1>🟥┣━━ ▫ RELEASE （ms）
+low_comp_rms_ms:35<5,100,1>🟥┣━━ ▫ ENV SMOOTH （ms）
+low_comp_makeup:3<0,12,1>🟥┗━━ ▫ MAKEUP GAIN （dB）
+//sp34:0<0,1,1{ ,}>
+//=============================================================================
+// BAND SHELVES
+//=============================================================================
+//sp35:0<0,1,1{▱▱▱▱▱▱▱▱▱▱▰▰▰🟦▫🟦▫🟥🟥,}>🟦 ▫ LOW SHELVES
+low_shelf_L_on:1<0,1,1{┗━━   OFF   🟥⟦○⟧🟥,┗━━━━   ON   🟩⟦◉⟧🟩}>🟦━━ ▫ LOW SHELF LEFT
+low_shelf_L_freq:70<20,400,1>🟦┏━━ ▫ FREQ （Hz）
+low_shelf_L_gain:1<-12,12,1>🟦┗━━ ▫ GAIN （dB）
+//sp36:0<0,1,1{ ▱▰,}>
+low_shelf_R_on:1<0,1,1{┗━━   OFF   🟥⟦○⟧🟥,┗━━━━   ON   🟩⟦◉⟧🟩}>🟦━━ ▫ LOW SHELF RIGHT
+low_shelf_R_freq:70<20,400,1>🟦┏━━ ▫ FREQ （Hz）
+low_shelf_R_gain:1<-12,12,1>🟦┗━━ ▫ GAIN （dB）
+//sp37:0<0,1,1{ ,}>
+//sp38:0<0,1,1{▱▱▱▱▱▱▱▱▱▱▰▰▰🟦▫🟦▫🟥🟥,}>🟨 ▫ MID HIGH SHELVES
+high_shelf_L_on:1<0,1,1{┗━━   BYPASS   🟥⟦○⟧🟥,┗━━   FILTER   🟩⟦◉⟧🟩}>🟨━━ ▫ HIGH SHELF LEFT
+high_shelf_L_freq:8000<200,16000,1>🟨┏━━ ▫ FREQ （Hz）
+high_shelf_L_gain:-4<-12,12,1>🟨┗━━ ▫ GAIN （dB）
+//sp39:0<0,1,1{ ▱▰,}>
+high_shelf_R_on:1<0,1,1{┗━━   BYPASS   🟥⟦○⟧🟥,┗━━   FILTER   🟩⟦◉⟧🟩}>🟨━━ ▫ HIGH SHELF RIGHT
+high_shelf_R_freq:8000<200,16000,1>🟨┏━━ ▫ FREQ （Hz）
+high_shelf_R_gain:-4<-12,12,1>🟨┗━━ ▫ GAIN （dB）
+//sp40:0<0,1,1{ ,}>
+
+@init
+//=============================================================================
+// SLIDER DEFAULTS
+//=============================================================================
+xo_hpf_pass=0; xo_lpf_pass=0; ch_mute=0;
+headroom_db=-2;
+post_gain_L=-6; post_gain_R=-6;
+
+low_mute=0; lpf_freq=170;
+low_gain_L=8; low_gain_R=8; low_pol=0;
+
+mid_mute=0; hpf_freq=150;
+mid_gain_L=-11; mid_gain_R=-10; mid_pol=0;
+mid_Delay_L=0.25; mid_Delay_R=0.25;
+
+mp1_L_on=0; mp1_L_freq=185; mp1_L_gain=-2; mp1_L_q=8.00;
+mp1_R_on=0; mp1_R_freq=185; mp1_R_gain=2; mp1_R_q=8.00;
+mp2_L_on=1; mp2_L_freq=4200; mp2_L_gain=-1; mp2_L_q=2.00;
+mp2_R_on=1; mp2_R_freq=4200; mp2_R_gain=-1; mp2_R_q=2.00;
+mp3_L_on=1; mp3_L_freq=5600; mp3_L_gain=-2; mp3_L_q=2.00;
+mp3_R_on=1; mp3_R_freq=5600; mp3_R_gain=-2; mp3_R_q=2.00;
+
+subsonic_on=1; subsonic_freq=30;
+
+low_comp_on=1;
+low_comp_thresh=-16; low_comp_ratio=2.50;
+low_comp_knee=8; low_comp_attack=35;
+low_comp_release=300; low_comp_rms_ms=35;
+low_comp_makeup=3;
+
+low_shelf_L_on=1; low_shelf_L_freq=70; low_shelf_L_gain=1;
+low_shelf_R_on=1; low_shelf_R_freq=70; low_shelf_R_gain=1;
+high_shelf_L_on=1; high_shelf_L_freq=8000; high_shelf_L_gain=-4;
+high_shelf_R_on=1; high_shelf_R_freq=8000; high_shelf_R_gain=-4;
+//=============================================================================
+// SPACERS
+//=============================================================================
+//sp0=0; sp1=0; sp2=0; sp3=0; sp4=0; sp5=0; sp6=0; sp7=0; sp8=0; sp9=0;
+//sp10=0; sp11=0; sp12=0; sp13=0; sp14=0; sp15=0; sp16=0; sp17=0; sp18=0; sp19=0; sp20=0; sp21=0; sp22=0; sp23=0;
+//sp24=0; sp25=0; sp26=0; sp27=0; sp28=0; sp29=0; sp30=0; sp31=0; sp32=0;
+//sp33=0; sp34=0; sp35=0; sp36=0; sp37=0; sp38=0; sp39=0; sp40=0;
+
+//=============================================================================
+// CONSTANTS
+//=============================================================================
+PI        = 3.14159265358979;
+TWOPI     = 6.28318530717959;
+LN10_20   = 0.11512925464970228;
+BW_Q      = 0.7071067812;
+BW4_Q1    = 0.5411961;
+BW4_Q2    = 1.3065630;
+CTRL_INTERVAL = 1024;
+FRAC_DLY_BUF  = 512;
+RAMP_SAMPLES = 4096;
+SILENCE_ENTER = 0.0000001;
+AUDIO_RETURN = 0.000003;
+SILENCE_HOLD_SAMPLES = 4096;
+silence_counter = 0; resume_armed = 0;
+SEEK_SLOW_MS = 300.0;
+SEEK_HOLD_PERIOD = 512;
+SEEK_JUMP_THRESHOLD = 0.15;
+SEEK_ENV_MS = 20.0;
+//=============================================================================
+// HELPERS
+//=============================================================================
+function ftz(x)                 ((abs(x) < 0.000000000001 || x != x) ? 0 : x);
+function clamp_freq(f)          (max(20, min(f, srate * 0.49)));
+function db2lin(db)             (exp(db * LN10_20));
+function lin2db(x)              (log(max(x, 0.000000000001)) / LN10_20);
+function changed_i(a, b)        (a != b);
+function q(x, step)             (floor(x / step + 0.5) * step);
+function changed_f(a, b, step)  (q(a, step) != q(b, step));
+
+//=============================================================================
+// COEFFICIENT CALC — RBJ cookbook, shared helpers, results via locals in callers
+//=============================================================================
+function calc_low_shelf_L(fc, gain_db) local(A, w0, cosw0, sinw0, alpha, inv) (
+  A = exp(gain_db * LN10_20 * 0.5);
+  w0 = TWOPI * clamp_freq(fc) / srate;
+  cosw0 = cos(w0); sinw0 = sin(w0);
+  alpha = sinw0 / (2 * BW_Q);
+  inv = 1 / ((A+1) + (A-1)*cosw0 + 2*sqrt(A)*alpha);
+  low_shelf_L_b0 = A*((A+1) - (A-1)*cosw0 + 2*sqrt(A)*alpha)*inv;
+  low_shelf_L_b1 = 2*A*((A-1) - (A+1)*cosw0)*inv;
+  low_shelf_L_b2 = A*((A+1) - (A-1)*cosw0 - 2*sqrt(A)*alpha)*inv;
+  low_shelf_L_a1 = -2*((A-1) + (A+1)*cosw0)*inv;
+  low_shelf_L_a2 = ((A+1) + (A-1)*cosw0 - 2*sqrt(A)*alpha)*inv;
+);
+function calc_low_shelf_R(fc, gain_db) local(A, w0, cosw0, sinw0, alpha, inv) (
+  A = exp(gain_db * LN10_20 * 0.5);
+  w0 = TWOPI * clamp_freq(fc) / srate;
+  cosw0 = cos(w0); sinw0 = sin(w0);
+  alpha = sinw0 / (2 * BW_Q);
+  inv = 1 / ((A+1) + (A-1)*cosw0 + 2*sqrt(A)*alpha);
+  low_shelf_R_b0 = A*((A+1) - (A-1)*cosw0 + 2*sqrt(A)*alpha)*inv;
+  low_shelf_R_b1 = 2*A*((A-1) - (A+1)*cosw0)*inv;
+  low_shelf_R_b2 = A*((A+1) - (A-1)*cosw0 - 2*sqrt(A)*alpha)*inv;
+  low_shelf_R_a1 = -2*((A-1) + (A+1)*cosw0)*inv;
+  low_shelf_R_a2 = ((A+1) + (A-1)*cosw0 - 2*sqrt(A)*alpha)*inv;
+);
+function calc_high_shelf_L(fc, gain_db) local(A, w0, cosw0, sinw0, alpha, inv) (
+  A = exp(gain_db * LN10_20 * 0.5);
+  w0 = TWOPI * clamp_freq(fc) / srate;
+  cosw0 = cos(w0); sinw0 = sin(w0);
+  alpha = sinw0 / (2 * BW_Q);
+  inv = 1 / ((A+1) - (A-1)*cosw0 + 2*sqrt(A)*alpha);
+  high_shelf_L_b0 = A*((A+1) + (A-1)*cosw0 + 2*sqrt(A)*alpha)*inv;
+  high_shelf_L_b1 = -2*A*((A-1) + (A+1)*cosw0)*inv;
+  high_shelf_L_b2 = A*((A+1) + (A-1)*cosw0 - 2*sqrt(A)*alpha)*inv;
+  high_shelf_L_a1 = 2*((A-1) - (A+1)*cosw0)*inv;
+  high_shelf_L_a2 = ((A+1) - (A-1)*cosw0 - 2*sqrt(A)*alpha)*inv;
+);
+function calc_high_shelf_R(fc, gain_db) local(A, w0, cosw0, sinw0, alpha, inv) (
+  A = exp(gain_db * LN10_20 * 0.5);
+  w0 = TWOPI * clamp_freq(fc) / srate;
+  cosw0 = cos(w0); sinw0 = sin(w0);
+  alpha = sinw0 / (2 * BW_Q);
+  inv = 1 / ((A+1) - (A-1)*cosw0 + 2*sqrt(A)*alpha);
+  high_shelf_R_b0 = A*((A+1) + (A-1)*cosw0 + 2*sqrt(A)*alpha)*inv;
+  high_shelf_R_b1 = -2*A*((A-1) + (A+1)*cosw0)*inv;
+  high_shelf_R_b2 = A*((A+1) + (A-1)*cosw0 - 2*sqrt(A)*alpha)*inv;
+  high_shelf_R_a1 = 2*((A-1) - (A+1)*cosw0)*inv;
+  high_shelf_R_a2 = ((A+1) - (A-1)*cosw0 - 2*sqrt(A)*alpha)*inv;
+);
+
+//=============================================================================
+// RBJ HPF / LPF CALC (replaces SVF) — used by subsonic + crossover
+//=============================================================================
+function calc_rbj_hpf(fc, Qv) local(w0, cosw0, sinw0, alpha, a0, rb0, rb1, rb2, ra1, ra2) (
+  w0 = TWOPI * clamp_freq(fc) / srate;
+  cosw0 = cos(w0); sinw0 = sin(w0);
+  alpha = sinw0 / (2 * Qv);
+  a0 = 1 + alpha;
+  rb0 = ((1 + cosw0) * 0.5) / a0;
+  rb1 = (-(1 + cosw0)) / a0;
+  rb2 = ((1 + cosw0) * 0.5) / a0;
+  ra1 = (-2 * cosw0) / a0;
+  ra2 = (1 - alpha) / a0;
+  rbj_b0 = rb0; rbj_b1 = rb1; rbj_b2 = rb2; rbj_a1 = ra1; rbj_a2 = ra2;
+);
+function calc_rbj_lpf(fc, Qv) local(w0, cosw0, sinw0, alpha, a0, rb0, rb1, rb2, ra1, ra2) (
+  w0 = TWOPI * clamp_freq(fc) / srate;
+  cosw0 = cos(w0); sinw0 = sin(w0);
+  alpha = sinw0 / (2 * Qv);
+  a0 = 1 + alpha;
+  rb0 = ((1 - cosw0) * 0.5) / a0;
+  rb1 = (1 - cosw0) / a0;
+  rb2 = ((1 - cosw0) * 0.5) / a0;
+  ra1 = (-2 * cosw0) / a0;
+  ra2 = (1 - alpha) / a0;
+  rbj_b0 = rb0; rbj_b1 = rb1; rbj_b2 = rb2; rbj_a1 = ra1; rbj_a2 = ra2;
+);
+
+//=============================================================================
+// PROC FUNCTIONS — RBJ DF2T (subsonic + crossover), same pattern as PEQ/shelves
+//=============================================================================
+function proc_subsonic_L(x) local(tmp) ( tmp=x; x=subsonic_L_b0*tmp+subsonic_L_z1; subsonic_L_z1=ftz(subsonic_L_b1*tmp-subsonic_L_a1*x+subsonic_L_z2); subsonic_L_z2=ftz(subsonic_L_b2*tmp-subsonic_L_a2*x); x; );
+function proc_subsonic_R(x) local(tmp) ( tmp=x; x=subsonic_R_b0*tmp+subsonic_R_z1; subsonic_R_z1=ftz(subsonic_R_b1*tmp-subsonic_R_a1*x+subsonic_R_z2); subsonic_R_z2=ftz(subsonic_R_b2*tmp-subsonic_R_a2*x); x; );
+
+function proc_xo_lp4_1_L(x) local(tmp) ( tmp=x; x=xo_lp4_1_L_b0*tmp+xo_lp4_1_L_z1; xo_lp4_1_L_z1=ftz(xo_lp4_1_L_b1*tmp-xo_lp4_1_L_a1*x+xo_lp4_1_L_z2); xo_lp4_1_L_z2=ftz(xo_lp4_1_L_b2*tmp-xo_lp4_1_L_a2*x); x; );
+function proc_xo_lp4_1_R(x) local(tmp) ( tmp=x; x=xo_lp4_1_R_b0*tmp+xo_lp4_1_R_z1; xo_lp4_1_R_z1=ftz(xo_lp4_1_R_b1*tmp-xo_lp4_1_R_a1*x+xo_lp4_1_R_z2); xo_lp4_1_R_z2=ftz(xo_lp4_1_R_b2*tmp-xo_lp4_1_R_a2*x); x; );
+function proc_xo_lp4_2_L(x) local(tmp) ( tmp=x; x=xo_lp4_2_L_b0*tmp+xo_lp4_2_L_z1; xo_lp4_2_L_z1=ftz(xo_lp4_2_L_b1*tmp-xo_lp4_2_L_a1*x+xo_lp4_2_L_z2); xo_lp4_2_L_z2=ftz(xo_lp4_2_L_b2*tmp-xo_lp4_2_L_a2*x); x; );
+function proc_xo_lp4_2_R(x) local(tmp) ( tmp=x; x=xo_lp4_2_R_b0*tmp+xo_lp4_2_R_z1; xo_lp4_2_R_z1=ftz(xo_lp4_2_R_b1*tmp-xo_lp4_2_R_a1*x+xo_lp4_2_R_z2); xo_lp4_2_R_z2=ftz(xo_lp4_2_R_b2*tmp-xo_lp4_2_R_a2*x); x; );
+
+function proc_xo_hp1_L(x) local(tmp) ( tmp=x; x=xo_hp1_L_b0*tmp+xo_hp1_L_z1; xo_hp1_L_z1=ftz(xo_hp1_L_b1*tmp-xo_hp1_L_a1*x+xo_hp1_L_z2); xo_hp1_L_z2=ftz(xo_hp1_L_b2*tmp-xo_hp1_L_a2*x); x; );
+function proc_xo_hp1_R(x) local(tmp) ( tmp=x; x=xo_hp1_R_b0*tmp+xo_hp1_R_z1; xo_hp1_R_z1=ftz(xo_hp1_R_b1*tmp-xo_hp1_R_a1*x+xo_hp1_R_z2); xo_hp1_R_z2=ftz(xo_hp1_R_b2*tmp-xo_hp1_R_a2*x); x; );
+function proc_xo_hp2_L(x) local(tmp) ( tmp=x; x=xo_hp2_L_b0*tmp+xo_hp2_L_z1; xo_hp2_L_z1=ftz(xo_hp2_L_b1*tmp-xo_hp2_L_a1*x+xo_hp2_L_z2); xo_hp2_L_z2=ftz(xo_hp2_L_b2*tmp-xo_hp2_L_a2*x); x; );
+function proc_xo_hp2_R(x) local(tmp) ( tmp=x; x=xo_hp2_R_b0*tmp+xo_hp2_R_z1; xo_hp2_R_z1=ftz(xo_hp2_R_b1*tmp-xo_hp2_R_a1*x+xo_hp2_R_z2); xo_hp2_R_z2=ftz(xo_hp2_R_b2*tmp-xo_hp2_R_a2*x); x; );
+
+function proc_mp1_L(x) local(tmp) ( tmp=x; x=mp1_L_b0*tmp+mp1_L_z1; mp1_L_z1=ftz(mp1_L_b1*tmp-mp1_L_a1*x+mp1_L_z2); mp1_L_z2=ftz(mp1_L_b2*tmp-mp1_L_a2*x); x; );
+function proc_mp1_R(x) local(tmp) ( tmp=x; x=mp1_R_b0*tmp+mp1_R_z1; mp1_R_z1=ftz(mp1_R_b1*tmp-mp1_R_a1*x+mp1_R_z2); mp1_R_z2=ftz(mp1_R_b2*tmp-mp1_R_a2*x); x; );
+function proc_mp2_L(x) local(tmp) ( tmp=x; x=mp2_L_b0*tmp+mp2_L_z1; mp2_L_z1=ftz(mp2_L_b1*tmp-mp2_L_a1*x+mp2_L_z2); mp2_L_z2=ftz(mp2_L_b2*tmp-mp2_L_a2*x); x; );
+function proc_mp2_R(x) local(tmp) ( tmp=x; x=mp2_R_b0*tmp+mp2_R_z1; mp2_R_z1=ftz(mp2_R_b1*tmp-mp2_R_a1*x+mp2_R_z2); mp2_R_z2=ftz(mp2_R_b2*tmp-mp2_R_a2*x); x; );
+function proc_mp3_L(x) local(tmp) ( tmp=x; x=mp3_L_b0*tmp+mp3_L_z1; mp3_L_z1=ftz(mp3_L_b1*tmp-mp3_L_a1*x+mp3_L_z2); mp3_L_z2=ftz(mp3_L_b2*tmp-mp3_L_a2*x); x; );
+function proc_mp3_R(x) local(tmp) ( tmp=x; x=mp3_R_b0*tmp+mp3_R_z1; mp3_R_z1=ftz(mp3_R_b1*tmp-mp3_R_a1*x+mp3_R_z2); mp3_R_z2=ftz(mp3_R_b2*tmp-mp3_R_a2*x); x; );
+
+function proc_low_shelf_L(x) local(tmp) ( tmp=x; x=low_shelf_L_b0*tmp+low_shelf_L_z1; low_shelf_L_z1=ftz(low_shelf_L_b1*tmp-low_shelf_L_a1*x+low_shelf_L_z2); low_shelf_L_z2=ftz(low_shelf_L_b2*tmp-low_shelf_L_a2*x); x; );
+function proc_low_shelf_R(x) local(tmp) ( tmp=x; x=low_shelf_R_b0*tmp+low_shelf_R_z1; low_shelf_R_z1=ftz(low_shelf_R_b1*tmp-low_shelf_R_a1*x+low_shelf_R_z2); low_shelf_R_z2=ftz(low_shelf_R_b2*tmp-low_shelf_R_a2*x); x; );
+function proc_high_shelf_L(x) local(tmp) ( tmp=x; x=high_shelf_L_b0*tmp+high_shelf_L_z1; high_shelf_L_z1=ftz(high_shelf_L_b1*tmp-high_shelf_L_a1*x+high_shelf_L_z2); high_shelf_L_z2=ftz(high_shelf_L_b2*tmp-high_shelf_L_a2*x); x; );
+function proc_high_shelf_R(x) local(tmp) ( tmp=x; x=high_shelf_R_b0*tmp+high_shelf_R_z1; high_shelf_R_z1=ftz(high_shelf_R_b1*tmp-high_shelf_R_a1*x+high_shelf_R_z2); high_shelf_R_z2=ftz(high_shelf_R_b2*tmp-high_shelf_R_a2*x); x; );
+
+function proc_mid_delay_L(x) ( fractionalDelayLineProcess(frac_mid_L, x); );
+function proc_mid_delay_R(x) ( fractionalDelayLineProcess(frac_mid_R, x); );
+
+//=============================================================================
+// REBUILD FUNCTIONS — RBJ DF2T versions for subsonic + crossover
+//=============================================================================
+function rebuild_xover_L() (
+  calc_rbj_lpf(lpf_freq, BW4_Q1);
+  xo_lp4_1_L_b0=rbj_b0; xo_lp4_1_L_b1=rbj_b1; xo_lp4_1_L_b2=rbj_b2; xo_lp4_1_L_a1=rbj_a1; xo_lp4_1_L_a2=rbj_a2;
+  calc_rbj_lpf(lpf_freq, BW4_Q2);
+  xo_lp4_2_L_b0=rbj_b0; xo_lp4_2_L_b1=rbj_b1; xo_lp4_2_L_b2=rbj_b2; xo_lp4_2_L_a1=rbj_a1; xo_lp4_2_L_a2=rbj_a2;
+  calc_rbj_hpf(hpf_freq, BW4_Q1);
+  xo_hp1_L_b0=rbj_b0; xo_hp1_L_b1=rbj_b1; xo_hp1_L_b2=rbj_b2; xo_hp1_L_a1=rbj_a1; xo_hp1_L_a2=rbj_a2;
+  calc_rbj_hpf(hpf_freq, BW4_Q2);
+  xo_hp2_L_b0=rbj_b0; xo_hp2_L_b1=rbj_b1; xo_hp2_L_b2=rbj_b2; xo_hp2_L_a1=rbj_a1; xo_hp2_L_a2=rbj_a2;
+);
+function rebuild_xover_R() (
+  calc_rbj_lpf(lpf_freq, BW4_Q1);
+  xo_lp4_1_R_b0=rbj_b0; xo_lp4_1_R_b1=rbj_b1; xo_lp4_1_R_b2=rbj_b2; xo_lp4_1_R_a1=rbj_a1; xo_lp4_1_R_a2=rbj_a2;
+  calc_rbj_lpf(lpf_freq, BW4_Q2);
+  xo_lp4_2_R_b0=rbj_b0; xo_lp4_2_R_b1=rbj_b1; xo_lp4_2_R_b2=rbj_b2; xo_lp4_2_R_a1=rbj_a1; xo_lp4_2_R_a2=rbj_a2;
+  calc_rbj_hpf(hpf_freq, BW4_Q1);
+  xo_hp1_R_b0=rbj_b0; xo_hp1_R_b1=rbj_b1; xo_hp1_R_b2=rbj_b2; xo_hp1_R_a1=rbj_a1; xo_hp1_R_a2=rbj_a2;
+  calc_rbj_hpf(hpf_freq, BW4_Q2);
+  xo_hp2_R_b0=rbj_b0; xo_hp2_R_b1=rbj_b1; xo_hp2_R_b2=rbj_b2; xo_hp2_R_a1=rbj_a1; xo_hp2_R_a2=rbj_a2;
+);
+
+function rebuild_subsonic_L() (
+  calc_rbj_hpf(subsonic_freq, BW_Q);
+  subsonic_L_b0=rbj_b0; subsonic_L_b1=rbj_b1; subsonic_L_b2=rbj_b2; subsonic_L_a1=rbj_a1; subsonic_L_a2=rbj_a2;
+);
+function rebuild_subsonic_R() (
+  calc_rbj_hpf(subsonic_freq, BW_Q);
+  subsonic_R_b0=rbj_b0; subsonic_R_b1=rbj_b1; subsonic_R_b2=rbj_b2; subsonic_R_a1=rbj_a1; subsonic_R_a2=rbj_a2;
+);
+
+function rebuild_low_shelf_L() ( calc_low_shelf_L(low_shelf_L_freq, low_shelf_L_gain); );
+function rebuild_low_shelf_R() ( calc_low_shelf_R(low_shelf_R_freq, low_shelf_R_gain); );
+function rebuild_high_shelf_L() ( calc_high_shelf_L(high_shelf_L_freq, high_shelf_L_gain); );
+function rebuild_high_shelf_R() ( calc_high_shelf_R(high_shelf_R_freq, high_shelf_R_gain); );
+
+function rebuild_mp1_L() local(A, w0, cosw0, sinw0, alpha, a0) (
+  A = exp(mp1_L_gain * LN10_20 * 0.5);
+  w0 = TWOPI * clamp_freq(mp1_L_freq) / srate;
+  cosw0 = cos(w0); sinw0 = sin(w0);
+  alpha = sinw0 / (2 * max(0.001, mp1_L_q));
+  a0 = 1 + alpha/A;
+  mp1_L_b0 = (1 + alpha*A) / a0;
+  mp1_L_b1 = (-2*cosw0) / a0;
+  mp1_L_b2 = (1 - alpha*A) / a0;
+  mp1_L_a1 = (-2*cosw0) / a0;
+  mp1_L_a2 = (1 - alpha/A) / a0;
+);
+function rebuild_mp1_R() local(A, w0, cosw0, sinw0, alpha, a0) (
+  A = exp(mp1_R_gain * LN10_20 * 0.5);
+  w0 = TWOPI * clamp_freq(mp1_R_freq) / srate;
+  cosw0 = cos(w0); sinw0 = sin(w0);
+  alpha = sinw0 / (2 * max(0.001, mp1_R_q));
+  a0 = 1 + alpha/A;
+  mp1_R_b0 = (1 + alpha*A) / a0;
+  mp1_R_b1 = (-2*cosw0) / a0;
+  mp1_R_b2 = (1 - alpha*A) / a0;
+  mp1_R_a1 = (-2*cosw0) / a0;
+  mp1_R_a2 = (1 - alpha/A) / a0;
+);
+function rebuild_mp2_L() local(A, w0, cosw0, sinw0, alpha, a0) (
+  A = exp(mp2_L_gain * LN10_20 * 0.5);
+  w0 = TWOPI * clamp_freq(mp2_L_freq) / srate;
+  cosw0 = cos(w0); sinw0 = sin(w0);
+  alpha = sinw0 / (2 * max(0.001, mp2_L_q));
+  a0 = 1 + alpha/A;
+  mp2_L_b0 = (1 + alpha*A) / a0;
+  mp2_L_b1 = (-2*cosw0) / a0;
+  mp2_L_b2 = (1 - alpha*A) / a0;
+  mp2_L_a1 = (-2*cosw0) / a0;
+  mp2_L_a2 = (1 - alpha/A) / a0;
+);
+function rebuild_mp2_R() local(A, w0, cosw0, sinw0, alpha, a0) (
+  A = exp(mp2_R_gain * LN10_20 * 0.5);
+  w0 = TWOPI * clamp_freq(mp2_R_freq) / srate;
+  cosw0 = cos(w0); sinw0 = sin(w0);
+  alpha = sinw0 / (2 * max(0.001, mp2_R_q));
+  a0 = 1 + alpha/A;
+  mp2_R_b0 = (1 + alpha*A) / a0;
+  mp2_R_b1 = (-2*cosw0) / a0;
+  mp2_R_b2 = (1 - alpha*A) / a0;
+  mp2_R_a1 = (-2*cosw0) / a0;
+  mp2_R_a2 = (1 - alpha/A) / a0;
+);
+function rebuild_mp3_L() local(A, w0, cosw0, sinw0, alpha, a0) (
+  A = exp(mp3_L_gain * LN10_20 * 0.5);
+  w0 = TWOPI * clamp_freq(mp3_L_freq) / srate;
+  cosw0 = cos(w0); sinw0 = sin(w0);
+  alpha = sinw0 / (2 * max(0.001, mp3_L_q));
+  a0 = 1 + alpha/A;
+  mp3_L_b0 = (1 + alpha*A) / a0;
+  mp3_L_b1 = (-2*cosw0) / a0;
+  mp3_L_b2 = (1 - alpha*A) / a0;
+  mp3_L_a1 = (-2*cosw0) / a0;
+  mp3_L_a2 = (1 - alpha/A) / a0;
+);
+function rebuild_mp3_R() local(A, w0, cosw0, sinw0, alpha, a0) (
+  A = exp(mp3_R_gain * LN10_20 * 0.5);
+  w0 = TWOPI * clamp_freq(mp3_R_freq) / srate;
+  cosw0 = cos(w0); sinw0 = sin(w0);
+  alpha = sinw0 / (2 * max(0.001, mp3_R_q));
+  a0 = 1 + alpha/A;
+  mp3_R_b0 = (1 + alpha*A) / a0;
+  mp3_R_b1 = (-2*cosw0) / a0;
+  mp3_R_b2 = (1 - alpha*A) / a0;
+  mp3_R_a1 = (-2*cosw0) / a0;
+  mp3_R_a2 = (1 - alpha/A) / a0;
+);
+
+function rebuild_compressor() (
+  low_comp_attack_coeff  = exp(-1.0 / max(1, low_comp_attack  * 0.001 * srate));
+  low_comp_release_coeff = exp(-1.0 / max(1, low_comp_release * 0.001 * srate));
+  low_comp_rms_coeff     = exp(-1.0 / max(1, low_comp_rms_ms  * 0.001 * srate));
+  low_comp_attack_mix    = 1.0 - low_comp_attack_coeff;
+  low_comp_release_mix   = 1.0 - low_comp_release_coeff;
+  low_comp_rms_mix       = 1.0 - low_comp_rms_coeff;
+  low_comp_knee_half     = low_comp_knee * 0.5;
+  low_comp_slope         = 1.0 - (1.0 / max(1.001, low_comp_ratio));
+  low_comp_makeup_lin    = db2lin(low_comp_makeup);
+);
+
+function reset_low_comp_state() (
+  low_comp_gain = 1;
+  low_comp_hilbert_env = 0;
+);
+
+function clear_filter_states_all() (
+  xo_lp4_1_L_z1=0; xo_lp4_1_L_z2=0; xo_lp4_1_R_z1=0; xo_lp4_1_R_z2=0;
+  xo_lp4_2_L_z1=0; xo_lp4_2_L_z2=0; xo_lp4_2_R_z1=0; xo_lp4_2_R_z2=0;
+  xo_hp1_L_z1=0; xo_hp1_L_z2=0; xo_hp1_R_z1=0; xo_hp1_R_z2=0;
+  xo_hp2_L_z1=0; xo_hp2_L_z2=0; xo_hp2_R_z1=0; xo_hp2_R_z2=0;
+  subsonic_L_z1=0; subsonic_L_z2=0; subsonic_R_z1=0; subsonic_R_z2=0;
+  low_shelf_L_z1=0; low_shelf_L_z2=0; low_shelf_R_z1=0; low_shelf_R_z2=0;
+  high_shelf_L_z1=0; high_shelf_L_z2=0; high_shelf_R_z1=0; high_shelf_R_z2=0;
+  mp1_L_z1=0; mp1_L_z2=0; mp1_R_z1=0; mp1_R_z2=0;
+  mp2_L_z1=0; mp2_L_z2=0; mp2_R_z1=0; mp2_R_z2=0;
+  mp3_L_z1=0; mp3_L_z2=0; mp3_R_z1=0; mp3_R_z2=0;
+  reset_low_comp_state();
+  fractionalDelayLineClear(frac_mid_L); fractionalDelayLineClear(frac_mid_R);
+);
+
+function dc_calc_coeff() ( dc_R = exp(-TWOPI * 10 / srate); );
+function reset_dc_blocker_state() ( dc_xL=0; dc_yL=0; dc_xR=0; dc_yR=0; initialized_dc=0; );
+
+//=============================================================================
+// COMPRESSOR — HILBERT ONLY
+//=============================================================================
+function proc_low_comp_gain(inL, inR) local(hil_l, hil_r, env_now, rms_db, over_db, k_x, gr_db, target_gain) (
+  !low_mute && low_comp_on ? (
+    iirHilbertProcess(hil_low_L, inL, hil_buf_L);
+    iirHilbertProcess(hil_low_R, inR, hil_buf_R);
+    hil_l = hypot(hil_buf_L[0], hil_buf_L[1]);
+    hil_r = hypot(hil_buf_R[0], hil_buf_R[1]);
+    env_now = (hil_l + hil_r) * 0.5;
+    low_comp_hilbert_env = ftz(low_comp_hilbert_env + (env_now - low_comp_hilbert_env) * low_comp_rms_mix);
+    rms_db = lin2db(low_comp_hilbert_env);
+    over_db = rms_db - low_comp_thresh;
+    over_db > -low_comp_knee_half ? (
+      over_db > low_comp_knee_half ? (
+        gr_db = -(over_db - (over_db / low_comp_ratio));
+      ) : (
+        k_x = over_db + low_comp_knee_half;
+        gr_db = -low_comp_slope * (k_x * k_x) / (2.0 * low_comp_knee);
+      );
+      target_gain = exp(gr_db * LN10_20);
+      low_comp_gain = ftz(low_comp_gain + (target_gain - low_comp_gain) * low_comp_attack_mix);
+    ) : (
+      low_comp_gain = ftz(low_comp_gain + (1.0 - low_comp_gain) * low_comp_release_mix);
+      low_comp_gain = min(low_comp_gain, 1.0);
+    );
+  ) : (
+    low_comp_gain = 1;
+  );
+  low_comp_gain;
+);
+
+//=============================================================================
+// VIRTUAL MEMORY MAP
+//=============================================================================
+MEM_GUARD = 16;
+frac_mid_L = 50000;
+frac_mid_L_size = fractionalDelayLineInit(frac_mid_L, FRAC_DLY_BUF);
+frac_mid_R = frac_mid_L + frac_mid_L_size + MEM_GUARD;
+frac_mid_R_size = fractionalDelayLineInit(frac_mid_R, FRAC_DLY_BUF);
+
+mid_Delay_L_spl = mid_Delay_L * srate * 0.001;
+mid_Delay_R_spl = mid_Delay_R * srate * 0.001;
+fractionalDelayLineSetDelay(frac_mid_L, mid_Delay_L_spl);
+fractionalDelayLineSetDelay(frac_mid_R, mid_Delay_R_spl);
+
+hilbert_transition = (2.0 * 20.0) / srate;
+hil_low_L = frac_mid_R + frac_mid_R_size + MEM_GUARD;
+hil_low_L_size = iirHilbertInit(hil_low_L, 4, hilbert_transition);
+hil_low_R = hil_low_L + hil_low_L_size + MEM_GUARD;
+hil_low_R_size = iirHilbertInit(hil_low_R, 4, hilbert_transition);
+hil_buf_L = hil_low_R + hil_low_R_size + MEM_GUARD;
+hil_buf_R = hil_buf_L + 2 + MEM_GUARD;
+memory_map_end = hil_buf_R + 2;
+
+//=============================================================================
+// COMPRESSOR / RAMP / DC STATE
+//=============================================================================
+low_comp_gain=1; low_comp_hilbert_env=0;
+low_comp_attack_coeff=0; low_comp_release_coeff=0; low_comp_rms_coeff=0;
+low_comp_attack_mix=0; low_comp_release_mix=0; low_comp_rms_mix=0;
+low_comp_knee_half=0; low_comp_slope=0; low_comp_makeup_lin=1;
+ramp_counter=0; ramp_g=0;
+reset_dc_blocker_state();
+last_srate=srate; ctrl_counter=0;
+seek_fast_env=0;
+seek_env_coeff = exp(-1.0 / max(1, SEEK_ENV_MS * 0.001 * srate));
+seek_slow_env=0; seek_slow_held=0; seek_hold_counter=0;
+seek_slow_coeff = exp(-1.0 / max(1, SEEK_SLOW_MS * 0.001 * srate));
+seek_slow_mix = 1.0 - seek_slow_coeff;
+seek_env_mix = 1.0 - seek_env_coeff;
+
+//=============================================================================
+// GAIN SCALARS
+//=============================================================================
+headroom_scalar    = db2lin(headroom_db);
+low_gain_L_lin     = db2lin(low_gain_L);
+low_gain_R_lin     = db2lin(low_gain_R);
+mid_gain_L_lin     = db2lin(mid_gain_L);
+mid_gain_R_lin     = db2lin(mid_gain_R);
+post_gain_L_scalar = db2lin(post_gain_L);
+post_gain_R_scalar = db2lin(post_gain_R);
+
+//=============================================================================
+// DIRTY TRACKING INIT
+//=============================================================================
+force_full_rebuild=1;
+last_headroom_val=-999; last_low_gain_L=-999; last_low_gain_R=-999;
+last_mid_gain_L=-999; last_mid_gain_R=-999; last_post_gain_L=-999; last_post_gain_R=-999;
+last_lpf_val=-1; last_hpf_val=-1;
+last_xo_hpf_pass=-1; last_xo_lpf_pass=-1;
+last_subsonic_on=-1; last_subsonic_freq=-1;
+last_low_shelf_L_on=-1; last_low_shelf_L_freq=-1; last_low_shelf_L_gain=-999;
+last_low_shelf_R_on=-1; last_low_shelf_R_freq=-1; last_low_shelf_R_gain=-999;
+last_high_shelf_L_on=-1; last_high_shelf_L_freq=-1; last_high_shelf_L_gain=-999;
+last_high_shelf_R_on=-1; last_high_shelf_R_freq=-1; last_high_shelf_R_gain=-999;
+last_mp1_L_on=-1; last_mp1_L_freq=-1; last_mp1_L_gain=-999; last_mp1_L_q=-999;
+last_mp1_R_on=-1; last_mp1_R_freq=-1; last_mp1_R_gain=-999; last_mp1_R_q=-999;
+last_mp2_L_on=-1; last_mp2_L_freq=-1; last_mp2_L_gain=-999; last_mp2_L_q=-999;
+last_mp2_R_on=-1; last_mp2_R_freq=-1; last_mp2_R_gain=-999; last_mp2_R_q=-999;
+last_mp3_L_on=-1; last_mp3_L_freq=-1; last_mp3_L_gain=-999; last_mp3_L_q=-999;
+last_mp3_R_on=-1; last_mp3_R_freq=-1; last_mp3_R_gain=-999; last_mp3_R_q=-999;
+last_low_comp_on=-1; last_low_comp_thresh=-999; last_low_comp_ratio=-999;
+last_low_comp_knee=-999; last_low_comp_attack=-999; last_low_comp_release=-999;
+last_low_comp_rms_ms=-999; last_low_comp_makeup=-999;
+last_mid_Delay_L=-999; last_mid_Delay_R=-999;
+last_low_mute=-1; last_mid_mute=-1;
+last_low_pol=-1; last_mid_pol=-1;
+
+function sync_dirty_trackers() (
+  last_srate=srate;
+  last_headroom_val=headroom_db; last_low_gain_L=low_gain_L; last_low_gain_R=low_gain_R;
+  last_mid_gain_L=mid_gain_L; last_mid_gain_R=mid_gain_R;
+  last_post_gain_L=post_gain_L; last_post_gain_R=post_gain_R;
+  last_lpf_val=lpf_freq; last_hpf_val=hpf_freq;
+  last_xo_hpf_pass=xo_hpf_pass; last_xo_lpf_pass=xo_lpf_pass;
+  last_subsonic_on=subsonic_on; last_subsonic_freq=subsonic_freq;
+  last_low_shelf_L_on=low_shelf_L_on; last_low_shelf_L_freq=low_shelf_L_freq; last_low_shelf_L_gain=low_shelf_L_gain;
+  last_low_shelf_R_on=low_shelf_R_on; last_low_shelf_R_freq=low_shelf_R_freq; last_low_shelf_R_gain=low_shelf_R_gain;
+  last_high_shelf_L_on=high_shelf_L_on; last_high_shelf_L_freq=high_shelf_L_freq; last_high_shelf_L_gain=high_shelf_L_gain;
+  last_high_shelf_R_on=high_shelf_R_on; last_high_shelf_R_freq=high_shelf_R_freq; last_high_shelf_R_gain=high_shelf_R_gain;
+  last_mp1_L_on=mp1_L_on; last_mp1_L_freq=mp1_L_freq; last_mp1_L_gain=mp1_L_gain; last_mp1_L_q=mp1_L_q;
+  last_mp1_R_on=mp1_R_on; last_mp1_R_freq=mp1_R_freq; last_mp1_R_gain=mp1_R_gain; last_mp1_R_q=mp1_R_q;
+  last_mp2_L_on=mp2_L_on; last_mp2_L_freq=mp2_L_freq; last_mp2_L_gain=mp2_L_gain; last_mp2_L_q=mp2_L_q;
+  last_mp2_R_on=mp2_R_on; last_mp2_R_freq=mp2_R_freq; last_mp2_R_gain=mp2_R_gain; last_mp2_R_q=mp2_R_q;
+  last_mp3_L_on=mp3_L_on; last_mp3_L_freq=mp3_L_freq; last_mp3_L_gain=mp3_L_gain; last_mp3_L_q=mp3_L_q;
+  last_mp3_R_on=mp3_R_on; last_mp3_R_freq=mp3_R_freq; last_mp3_R_gain=mp3_R_gain; last_mp3_R_q=mp3_R_q;
+  last_low_comp_on=low_comp_on; last_low_comp_thresh=low_comp_thresh; last_low_comp_ratio=low_comp_ratio;
+  last_low_comp_knee=low_comp_knee; last_low_comp_attack=low_comp_attack;
+  last_low_comp_release=low_comp_release; last_low_comp_rms_ms=low_comp_rms_ms; last_low_comp_makeup=low_comp_makeup;
+  last_mid_Delay_L=mid_Delay_L; last_mid_Delay_R=mid_Delay_R;
+  last_low_mute=low_mute; last_mid_mute=mid_mute;
+  last_low_pol=low_pol; last_mid_pol=mid_pol;
+);
+
+//=============================================================================
+// INITIAL BUILDS
+//=============================================================================
+dc_calc_coeff();
+rebuild_xover_L(); rebuild_xover_R();
+rebuild_subsonic_L(); rebuild_subsonic_R();
+rebuild_low_shelf_L(); rebuild_low_shelf_R();
+rebuild_high_shelf_L(); rebuild_high_shelf_R();
+rebuild_mp1_L(); rebuild_mp1_R();
+rebuild_mp2_L(); rebuild_mp2_R();
+rebuild_mp3_L(); rebuild_mp3_R();
+rebuild_compressor();
+clear_filter_states_all();
+sync_dirty_trackers();
+@sample
+//=============================================================================
+// RAW INPUT
+//=============================================================================
+inL_raw = spl0;
+inR_raw = spl1;
+
+//=============================================================================
+// HYSTERETIC SILENCE/RESUME DETECTOR + SAMPLE-ACCURATE RAMP
+//=============================================================================
+input_level = max(abs(inL_raw), abs(inR_raw));
+!resume_armed ? (
+  input_level < SILENCE_ENTER ? (
+    silence_counter < SILENCE_HOLD_SAMPLES ? silence_counter += 1;
+    silence_counter >= SILENCE_HOLD_SAMPLES ? resume_armed = 1;
+  ) : silence_counter = 0;
+) : (
+  input_level > AUDIO_RETURN ? (
+    clear_filter_states_all();
+    reset_dc_blocker_state();
+    ramp_counter = 0;
+    ramp_g = 0;
+    silence_counter = 0;
+    resume_armed = 0;
+  );
+);
+
+seek_fast_env = ftz(seek_fast_env + (input_level - seek_fast_env) * seek_env_mix);
+seek_slow_env = ftz(seek_slow_env + (input_level - seek_slow_env) * seek_slow_mix);
+
+seek_hold_counter += 1;
+seek_hold_counter >= SEEK_HOLD_PERIOD ? (
+  seek_hold_counter = 0;
+  abs(seek_slow_env - seek_slow_held) > SEEK_JUMP_THRESHOLD ? (
+    clear_filter_states_all();
+    reset_dc_blocker_state();
+    ramp_counter = 0;
+    ramp_g = 0;
+  );
+  seek_slow_held = seek_slow_env;
+);
+
+ramp_counter < RAMP_SAMPLES ? (
+  ramp_counter += 1;
+  ramp_t = ramp_counter / RAMP_SAMPLES;
+  ramp_g = ramp_t * ramp_t * (3 - 2 * ramp_t);
+) : ramp_g = 1;
+
+//=============================================================================
+// CONTROL BLOCK
+//=============================================================================
+ctrl_counter += 1;
+ctrl_counter >= CTRL_INTERVAL ? (
+  ctrl_counter = 0;
+
+  srate != last_srate ? (
+    last_srate = srate;
+    dc_calc_coeff();
+    seek_fast_env = 0;
+    seek_env_coeff = exp(-1.0 / max(1, SEEK_ENV_MS * 0.001 * srate));
+    seek_slow_env = 0; seek_slow_held = 0; seek_hold_counter = 0;
+    seek_slow_coeff = exp(-1.0 / max(1, SEEK_SLOW_MS * 0.001 * srate));
+    seek_slow_mix = 1.0 - seek_slow_coeff;
+    seek_env_mix = 1.0 - seek_env_coeff;
+    mid_Delay_L_spl = mid_Delay_L * srate * 0.001;
+    mid_Delay_R_spl = mid_Delay_R * srate * 0.001;
+    fractionalDelayLineSetDelay(frac_mid_L, mid_Delay_L_spl);
+    fractionalDelayLineSetDelay(frac_mid_R, mid_Delay_R_spl);
+    rebuild_xover_L(); rebuild_xover_R();
+    rebuild_subsonic_L(); rebuild_subsonic_R();
+    rebuild_low_shelf_L(); rebuild_low_shelf_R();
+    rebuild_high_shelf_L(); rebuild_high_shelf_R();
+    rebuild_mp1_L(); rebuild_mp1_R();
+    rebuild_mp2_L(); rebuild_mp2_R();
+    rebuild_mp3_L(); rebuild_mp3_R();
+    rebuild_compressor();
+    clear_filter_states_all();
+    reset_dc_blocker_state();
+  );
+
+  gain_dirty = force_full_rebuild ||
+    changed_f(headroom_db, last_headroom_val, 1.0) ||
+    changed_f(low_gain_L, last_low_gain_L, 0.1) || changed_f(low_gain_R, last_low_gain_R, 0.1) ||
+    changed_f(mid_gain_L, last_mid_gain_L, 0.1) || changed_f(mid_gain_R, last_mid_gain_R, 0.1) ||
+    changed_f(post_gain_L, last_post_gain_L, 0.1) || changed_f(post_gain_R, last_post_gain_R, 0.1);
+
+  xover_dirty = force_full_rebuild ||
+    changed_f(lpf_freq, last_lpf_val, 1.0) || changed_f(hpf_freq, last_hpf_val, 1.0);
+
+  xo_pass_dirty = force_full_rebuild ||
+    changed_i(xo_hpf_pass, last_xo_hpf_pass) || changed_i(xo_lpf_pass, last_xo_lpf_pass);
+
+  subsonic_dirty = force_full_rebuild ||
+    changed_i(subsonic_on, last_subsonic_on) || changed_f(subsonic_freq, last_subsonic_freq, 1.0);
+
+  low_shelf_L_dirty = force_full_rebuild ||
+    changed_i(low_shelf_L_on, last_low_shelf_L_on) || changed_f(low_shelf_L_freq, last_low_shelf_L_freq, 1.0) ||
+    changed_f(low_shelf_L_gain, last_low_shelf_L_gain, 0.1);
+
+  low_shelf_R_dirty = force_full_rebuild ||
+    changed_i(low_shelf_R_on, last_low_shelf_R_on) || changed_f(low_shelf_R_freq, last_low_shelf_R_freq, 1.0) ||
+    changed_f(low_shelf_R_gain, last_low_shelf_R_gain, 0.1);
+
+  high_shelf_L_dirty = force_full_rebuild ||
+    changed_i(high_shelf_L_on, last_high_shelf_L_on) || changed_f(high_shelf_L_freq, last_high_shelf_L_freq, 1.0) ||
+    changed_f(high_shelf_L_gain, last_high_shelf_L_gain, 0.1);
+
+  high_shelf_R_dirty = force_full_rebuild ||
+    changed_i(high_shelf_R_on, last_high_shelf_R_on) || changed_f(high_shelf_R_freq, last_high_shelf_R_freq, 1.0) ||
+    changed_f(high_shelf_R_gain, last_high_shelf_R_gain, 0.1);
+
+  mp1_L_dirty = force_full_rebuild ||
+    changed_i(mp1_L_on, last_mp1_L_on) || changed_f(mp1_L_freq, last_mp1_L_freq, 1.0) ||
+    changed_f(mp1_L_gain, last_mp1_L_gain, 0.1) || changed_f(mp1_L_q, last_mp1_L_q, 0.1);
+
+  mp1_R_dirty = force_full_rebuild ||
+    changed_i(mp1_R_on, last_mp1_R_on) || changed_f(mp1_R_freq, last_mp1_R_freq, 1.0) ||
+    changed_f(mp1_R_gain, last_mp1_R_gain, 0.1) || changed_f(mp1_R_q, last_mp1_R_q, 0.1);
+
+  mp2_L_dirty = force_full_rebuild ||
+    changed_i(mp2_L_on, last_mp2_L_on) || changed_f(mp2_L_freq, last_mp2_L_freq, 1.0) ||
+    changed_f(mp2_L_gain, last_mp2_L_gain, 0.1) || changed_f(mp2_L_q, last_mp2_L_q, 0.1);
+
+  mp2_R_dirty = force_full_rebuild ||
+    changed_i(mp2_R_on, last_mp2_R_on) || changed_f(mp2_R_freq, last_mp2_R_freq, 1.0) ||
+    changed_f(mp2_R_gain, last_mp2_R_gain, 0.1) || changed_f(mp2_R_q, last_mp2_R_q, 0.1);
+
+  mp3_L_dirty = force_full_rebuild ||
+    changed_i(mp3_L_on, last_mp3_L_on) || changed_f(mp3_L_freq, last_mp3_L_freq, 1.0) ||
+    changed_f(mp3_L_gain, last_mp3_L_gain, 0.1) || changed_f(mp3_L_q, last_mp3_L_q, 0.1);
+
+  mp3_R_dirty = force_full_rebuild ||
+    changed_i(mp3_R_on, last_mp3_R_on) || changed_f(mp3_R_freq, last_mp3_R_freq, 1.0) ||
+    changed_f(mp3_R_gain, last_mp3_R_gain, 0.1) || changed_f(mp3_R_q, last_mp3_R_q, 0.1);
+
+  low_comp_dirty = force_full_rebuild ||
+    changed_i(low_comp_on, last_low_comp_on) || changed_f(low_comp_thresh, last_low_comp_thresh, 0.5) ||
+    changed_f(low_comp_ratio, last_low_comp_ratio, 0.1) || changed_f(low_comp_knee, last_low_comp_knee, 0.5) ||
+    changed_f(low_comp_attack, last_low_comp_attack, 1.0) || changed_f(low_comp_release, last_low_comp_release, 1.0) ||
+    changed_f(low_comp_rms_ms, last_low_comp_rms_ms, 1.0) || changed_f(low_comp_makeup, last_low_comp_makeup, 0.1);
+
+  delay_dirty = force_full_rebuild ||
+    changed_f(mid_Delay_L, last_mid_Delay_L, 0.01) || changed_f(mid_Delay_R, last_mid_Delay_R, 0.01);
+
+  changed_i(low_mute, last_low_mute) ? (
+    low_mute ? reset_low_comp_state();
+    last_low_mute = low_mute;
+  );
+  changed_i(mid_mute, last_mid_mute) ? ( last_mid_mute = mid_mute; );
+  changed_i(low_pol, last_low_pol) ? ( last_low_pol = low_pol; );
+  changed_i(mid_pol, last_mid_pol) ? ( last_mid_pol = mid_pol; );
+
+  xover_dirty ? (
+    rebuild_xover_L(); rebuild_xover_R();
+    xo_lp4_1_L_z1=0; xo_lp4_1_L_z2=0; xo_lp4_1_R_z1=0; xo_lp4_1_R_z2=0;
+    xo_lp4_2_L_z1=0; xo_lp4_2_L_z2=0; xo_lp4_2_R_z1=0; xo_lp4_2_R_z2=0;
+    xo_hp1_L_z1=0; xo_hp1_L_z2=0; xo_hp1_R_z1=0; xo_hp1_R_z2=0;
+    xo_hp2_L_z1=0; xo_hp2_L_z2=0; xo_hp2_R_z1=0; xo_hp2_R_z2=0;
+    last_lpf_val=lpf_freq; last_hpf_val=hpf_freq;
+  );
+
+  xo_pass_dirty ? (
+    xo_lp4_1_L_z1=0; xo_lp4_1_L_z2=0; xo_lp4_1_R_z1=0; xo_lp4_1_R_z2=0;
+    xo_lp4_2_L_z1=0; xo_lp4_2_L_z2=0; xo_lp4_2_R_z1=0; xo_lp4_2_R_z2=0;
+    xo_hp1_L_z1=0; xo_hp1_L_z2=0; xo_hp1_R_z1=0; xo_hp1_R_z2=0;
+    xo_hp2_L_z1=0; xo_hp2_L_z2=0; xo_hp2_R_z1=0; xo_hp2_R_z2=0;
+    last_xo_hpf_pass=xo_hpf_pass; last_xo_lpf_pass=xo_lpf_pass;
+  );
+
+  subsonic_dirty ? (
+    rebuild_subsonic_L(); rebuild_subsonic_R();
+    subsonic_L_z1=0; subsonic_L_z2=0; subsonic_R_z1=0; subsonic_R_z2=0;
+    last_subsonic_on=subsonic_on; last_subsonic_freq=subsonic_freq;
+  );
+
+  low_shelf_L_dirty ? (
+    rebuild_low_shelf_L();
+    low_shelf_L_z1=0; low_shelf_L_z2=0;
+    last_low_shelf_L_on=low_shelf_L_on; last_low_shelf_L_freq=low_shelf_L_freq; last_low_shelf_L_gain=low_shelf_L_gain;
+  );
+
+  low_shelf_R_dirty ? (
+    rebuild_low_shelf_R();
+    low_shelf_R_z1=0; low_shelf_R_z2=0;
+    last_low_shelf_R_on=low_shelf_R_on; last_low_shelf_R_freq=low_shelf_R_freq; last_low_shelf_R_gain=low_shelf_R_gain;
+  );
+
+  high_shelf_L_dirty ? (
+    rebuild_high_shelf_L();
+    high_shelf_L_z1=0; high_shelf_L_z2=0;
+    last_high_shelf_L_on=high_shelf_L_on; last_high_shelf_L_freq=high_shelf_L_freq; last_high_shelf_L_gain=high_shelf_L_gain;
+  );
+
+  high_shelf_R_dirty ? (
+    rebuild_high_shelf_R();
+    high_shelf_R_z1=0; high_shelf_R_z2=0;
+    last_high_shelf_R_on=high_shelf_R_on; last_high_shelf_R_freq=high_shelf_R_freq; last_high_shelf_R_gain=high_shelf_R_gain;
+  );
+
+  mp1_L_dirty ? (
+    rebuild_mp1_L(); mp1_L_z1=0; mp1_L_z2=0;
+    last_mp1_L_on=mp1_L_on; last_mp1_L_freq=mp1_L_freq; last_mp1_L_gain=mp1_L_gain; last_mp1_L_q=mp1_L_q;
+  );
+  mp1_R_dirty ? (
+    rebuild_mp1_R(); mp1_R_z1=0; mp1_R_z2=0;
+    last_mp1_R_on=mp1_R_on; last_mp1_R_freq=mp1_R_freq; last_mp1_R_gain=mp1_R_gain; last_mp1_R_q=mp1_R_q;
+  );
+  mp2_L_dirty ? (
+    rebuild_mp2_L(); mp2_L_z1=0; mp2_L_z2=0;
+    last_mp2_L_on=mp2_L_on; last_mp2_L_freq=mp2_L_freq; last_mp2_L_gain=mp2_L_gain; last_mp2_L_q=mp2_L_q;
+  );
+  mp2_R_dirty ? (
+    rebuild_mp2_R(); mp2_R_z1=0; mp2_R_z2=0;
+    last_mp2_R_on=mp2_R_on; last_mp2_R_freq=mp2_R_freq; last_mp2_R_gain=mp2_R_gain; last_mp2_R_q=mp2_R_q;
+  );
+  mp3_L_dirty ? (
+    rebuild_mp3_L(); mp3_L_z1=0; mp3_L_z2=0;
+    last_mp3_L_on=mp3_L_on; last_mp3_L_freq=mp3_L_freq; last_mp3_L_gain=mp3_L_gain; last_mp3_L_q=mp3_L_q;
+  );
+  mp3_R_dirty ? (
+    rebuild_mp3_R(); mp3_R_z1=0; mp3_R_z2=0;
+    last_mp3_R_on=mp3_R_on; last_mp3_R_freq=mp3_R_freq; last_mp3_R_gain=mp3_R_gain; last_mp3_R_q=mp3_R_q;
+  );
+
+  low_comp_dirty ? (
+    rebuild_compressor();
+    changed_i(low_comp_on, last_low_comp_on) ? reset_low_comp_state();
+    last_low_comp_on=low_comp_on; last_low_comp_thresh=low_comp_thresh;
+    last_low_comp_ratio=low_comp_ratio; last_low_comp_knee=low_comp_knee;
+    last_low_comp_attack=low_comp_attack; last_low_comp_release=low_comp_release;
+    last_low_comp_rms_ms=low_comp_rms_ms; last_low_comp_makeup=low_comp_makeup;
+  );
+
+  gain_dirty ? (
+    headroom_scalar=db2lin(headroom_db);
+    low_gain_L_lin=db2lin(low_gain_L); low_gain_R_lin=db2lin(low_gain_R);
+    mid_gain_L_lin=db2lin(mid_gain_L); mid_gain_R_lin=db2lin(mid_gain_R);
+    post_gain_L_scalar=db2lin(post_gain_L); post_gain_R_scalar=db2lin(post_gain_R);
+    last_headroom_val=headroom_db;
+    last_low_gain_L=low_gain_L; last_low_gain_R=low_gain_R;
+    last_mid_gain_L=mid_gain_L; last_mid_gain_R=mid_gain_R;
+    last_post_gain_L=post_gain_L; last_post_gain_R=post_gain_R;
+  );
+
+  delay_dirty ? (
+    mid_Delay_L_spl=mid_Delay_L*srate*0.001;
+    mid_Delay_R_spl=mid_Delay_R*srate*0.001;
+    fractionalDelayLineSetDelay(frac_mid_L, mid_Delay_L_spl);
+    fractionalDelayLineSetDelay(frac_mid_R, mid_Delay_R_spl);
+    last_mid_Delay_L=mid_Delay_L; last_mid_Delay_R=mid_Delay_R;
+  );
+
+  force_full_rebuild=0;
+);
+
+//=============================================================================
+// DC BLOCKER → HEADROOM
+//=============================================================================
+!initialized_dc ? (dc_xL=inL_raw; dc_yL=0; dc_xR=inR_raw; dc_yR=0; initialized_dc=1;);
+dc_xL_in = inL_raw;
+srcL = inL_raw - dc_xL + dc_R * dc_yL;
+dc_xL = dc_xL_in; dc_yL = ftz(srcL);
+dc_xR_in = inR_raw;
+srcR = inR_raw - dc_xR + dc_R * dc_yR;
+dc_xR = dc_xR_in; dc_yR = ftz(srcR);
+
+srcL *= headroom_scalar;
+srcR *= headroom_scalar;
+
+//=============================================================================
+// LOW BAND
+//=============================================================================
+lowL = srcL;
+lowR = srcR;
+
+subsonic_on ? (
+  lowL = proc_subsonic_L(lowL);
+  lowR = proc_subsonic_R(lowR);
+);
+
+!xo_lpf_pass ? (
+  lowL = proc_xo_lp4_1_L(lowL);
+  lowL = proc_xo_lp4_2_L(lowL);
+  lowR = proc_xo_lp4_1_R(lowR);
+  lowR = proc_xo_lp4_2_R(lowR);
+) : (
+  xo_lp4_1_L_z1=0; xo_lp4_1_L_z2=0; xo_lp4_1_R_z1=0; xo_lp4_1_R_z2=0;
+  xo_lp4_2_L_z1=0; xo_lp4_2_L_z2=0; xo_lp4_2_R_z1=0; xo_lp4_2_R_z2=0;
+);
+
+low_shelf_L_on ? lowL = proc_low_shelf_L(lowL);
+low_shelf_R_on ? lowR = proc_low_shelf_R(lowR);
+
+lowL *= low_gain_L_lin;
+lowR *= low_gain_R_lin;
+
+low_comp_on ? (
+  low_comp_gain = proc_low_comp_gain(lowL, lowR);
+  lowL *= low_comp_gain * low_comp_makeup_lin;
+  lowR *= low_comp_gain * low_comp_makeup_lin;
+) : (
+  low_comp_gain = 1;
+);
+
+low_pol ? (lowL = -lowL; lowR = -lowR;);
+
+low_mute ? (lowL = 0; lowR = 0;);
+
+//=============================================================================
+// MID BAND
+//=============================================================================
+!xo_hpf_pass ? (
+  midL = proc_xo_hp1_L(srcL);
+  midL = proc_xo_hp2_L(midL);
+  midR = proc_xo_hp1_R(srcR);
+  midR = proc_xo_hp2_R(midR);
+) : (
+  midL=srcL; midR=srcR;
+  xo_hp1_L_z1=0; xo_hp1_L_z2=0; xo_hp1_R_z1=0; xo_hp1_R_z2=0;
+  xo_hp2_L_z1=0; xo_hp2_L_z2=0; xo_hp2_R_z1=0; xo_hp2_R_z2=0;
+);
+
+high_shelf_L_on ? midL = proc_high_shelf_L(midL);
+high_shelf_R_on ? midR = proc_high_shelf_R(midR);
+
+mp1_L_on ? midL = proc_mp1_L(midL);
+mp1_R_on ? midR = proc_mp1_R(midR);
+mp2_L_on ? midL = proc_mp2_L(midL);
+mp2_R_on ? midR = proc_mp2_R(midR);
+mp3_L_on ? midL = proc_mp3_L(midL);
+mp3_R_on ? midR = proc_mp3_R(midR);
+
+midL = proc_mid_delay_L(midL);
+midR = proc_mid_delay_R(midR);
+
+midL *= mid_gain_L_lin;
+midR *= mid_gain_R_lin;
+
+mid_pol ? (midL = -midL; midR = -midR;);
+
+mid_mute ? (midL = 0; midR = 0;);
+
+//=============================================================================
+// SUM -> POST GAIN -> RAMP -> MUTE -> OUT
+//=============================================================================
+outL = (lowL + midL) * post_gain_L_scalar * ramp_g;
+outR = (lowR + midR) * post_gain_R_scalar * ramp_g;
+
+ch_mute == 1 ? outL = 0;
+ch_mute == 2 ? outR = 0;
+
+spl0 = outL;
+spl1 = outR;
