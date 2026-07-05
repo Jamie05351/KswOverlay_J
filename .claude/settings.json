@@ -1,0 +1,13 @@
+{
+  "extraKnownMarketplaces": {
+    "autosound-tuning-skill": {
+      "source": {
+        "source": "github",
+        "repo": "Jamie05351/autosound-tuning-skill_J"
+      }
+    }
+  },
+  "enabledPlugins": {
+    "autosound-tuning@autosound-tuning-skill": true
+  }
+}
